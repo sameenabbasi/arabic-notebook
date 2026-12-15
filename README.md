@@ -2,7 +2,9 @@
 
 A study site for our Arabic class: sentence diagrams of *Qisas an-Nabiyyin*, a vocab quiz, the grammar rules we've covered, verb tables and a map of Arabic grammar.
 
-Live version: https://claude.ai/artifact/5Jw8RbgGQ9km7psmHuJGcU
+Website: https://sameenabbasi.github.io/arabic-notebook/
+
+Also on Claude: https://claude.ai/artifact/5Jw8RbgGQ9km7psmHuJGcU
 
 ## What's inside
 
@@ -19,7 +21,7 @@ The Qisas breakdowns were drafted with AI and are being checked by our sheikh. L
 ## Folders
 
 ```
-qisas-site/            the website (open index.html in a browser)
+docs/                  the website (GitHub Pages serves this folder)
   index.html           page layout and styles
   app.js               all the interactive behaviour
   data-qisas.js        Qisas 1.1–1.2 line breakdowns + bracket labels
@@ -36,10 +38,10 @@ tools/export-vocab.js  regenerates exports/ after the vocab changes
 
 ## Running it
 
-No install or build step. Open `qisas-site/index.html` in a browser, or serve the folder:
+No install or build step. Open `docs/index.html` in a browser, or serve the folder:
 
 ```bash
-cd qisas-site && python3 -m http.server 8000
+cd docs && python3 -m http.server 8000
 ```
 
 then go to http://localhost:8000.
@@ -56,4 +58,4 @@ then go to http://localhost:8000.
 - *Ten Lessons of Arabic*, 2nd online edition, revised by ʿAamir Bashir (shared with unrestricted permission to copy).
 - Class notes: Core Rules and the Qisas class slides.
 
-This repository is private and shared only with classmates and collaborators.
+Want to help? Ask to be added as a collaborator, or open an issue with corrections.
