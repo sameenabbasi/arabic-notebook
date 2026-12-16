@@ -340,7 +340,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if
 
 /* ---------- Vocab ---------- */
 const ALLV = VOCAB.concat(window.VOCAB_TEN || []);
-const vstate = { lesson: store.get("vlesson", "all"), mode: "quiz", srcs: new Set(store.get("vsrc", ["q1.1", "q1.2", "ten"])), types: new Set(store.get("vtype", ["noun", "verb", "particle"])), missed: false, q: null, answered: false, right: 0, total: 0, streak: 0 };
+const vstate = { lesson: store.get("vlesson", "all"), mode: "quiz", srcs: new Set(store.get("vsrc", SOURCES.map((x) => x.id))), types: new Set(store.get("vtype", ["noun", "verb", "particle"])), missed: false, q: null, answered: false, right: 0, total: 0, streak: 0 };
 const TYPE_GROUPS = { noun: ["noun", "adj"], verb: ["verb"], particle: ["particle", "pronoun"] };
 const TYPE_NAMES = { noun: "Nouns & adjectives", verb: "Verbs", particle: "Particles & pronouns" };
 let stats = store.get("vstats", {});

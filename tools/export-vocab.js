@@ -7,7 +7,7 @@ const vm = require("vm");
 const site = path.join(__dirname, "..", "docs");
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ["data-vocab.js", "data-vocab-ten.js", "data-verbinfo.js"]) {
+for (const f of ["data-vocab.js", "data-vocab-ten.js", "data-verbinfo.js", "data-vocab-qisas2.js"]) {
   vm.runInContext(fs.readFileSync(path.join(site, f), "utf8"), ctx);
 }
 const W = ctx.window;
