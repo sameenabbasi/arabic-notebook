@@ -235,24 +235,40 @@ function ruleLink(id) {
 function hsHtml(el) {
   return `<div class="tk">Why this harakah?</div><div class="ta" lang="ar" dir="rtl">${esc(el.textContent)}</div><p>${esc(el.dataset.note)}</p>${ruleLink(el.dataset.rule)}`;
 }
+function hangers(l, i) {
+  const hs = l.s.filter((st) => taqOf(l, st) === i);
+  return hs.length ? `<p><b>Mutaʿallaq bihi</b> for: ${hs.map((st) => `<span class="ar-in">${esc(l.t.slice(st[0], st[1] + 1).map((t) => plainAr(t.a)).join(" ").replace(/[.،:!؟«»﴿﴾]/g, ""))}</span>`).join(", ")}</p>` : "";
+}
 function segHtml(el) {
   const l = BY_ID[el.closest(".line").dataset.id], tok = l.t[+el.dataset.i];
   const testing = state.mode === "test";
   return `<div class="tk">${tok.imp ? "Hidden pronoun (not written)" : "Word"}</div><div class="ta" lang="ar" dir="rtl">${esc(plainAr(tok.a))}</div>
-    ${tok.g ? `<div class="tt">${esc(tok.g)}</div>` : ""}${testing ? `<p><i>Grammar hidden in test mode.</i></p>` : `<p>${esc(tok.i || "")}</p>`}`;
+    ${tok.g ? `<div class="tt">${esc(tok.g)}</div>` : ""}${testing ? `<p><i>Grammar hidden in test mode.</i></p>` : `<p>${esc(tok.i || "")}</p>${hangers(l, +el.dataset.i)}`}`;
+}
+const TAQ = window.TAALLUQ || {};
+const taqOf = (l, st) => TAQ[l.id + ":" + st[0] + "-" + st[1]];
+const wordOf = (l, i) => esc(plainAr(l.t[i].a).replace(/[.،:!؟«»﴿﴾]/g, ""));
+function taqHtml(l, st) {
+  const v = taqOf(l, st);
+  if (v == null) return "";
+  return typeof v === "number"
+    ? `<p><b>Mutaʿallaq bihi:</b> it hangs on <span class="ar-in">${wordOf(l, v)}</span> (dotted).</p>`
+    : `<p><b>Mutaʿallaq bihi:</b> ${esc(v)}</p>`;
 }
 function labHtml(el) {
   const l = BY_ID[el.closest(".line").dataset.id], st = l.s[+el.dataset.k], lab = LABELS[st[2]];
   return `<div class="tk">${esc(CATS[lab.c].name)}</div><div class="tt">${esc(lab.t)}</div><div class="ta" lang="ar" dir="rtl">${esc(lab.a)}</div>
-    <p>${esc(lab.d)}</p>${st[3] ? `<p><b>Here:</b> ${esc(st[3])}</p>` : ""}${ruleLink(lab.r)}`;
+    <p>${esc(lab.d)}</p>${st[3] ? `<p><b>Here:</b> ${esc(st[3])}</p>` : ""}${state.mode === "test" ? "" : taqHtml(l, st)}${ruleLink(lab.r)}`;
 }
 function highlight(el) {
   clearHL();
   const card = el.closest(".line"), l = BY_ID[card.dataset.id], st = l.s[+el.dataset.k];
   const lab = LABELS[st[2]];
   $$(".seg", card).forEach((s) => { const i = +s.dataset.i; if (i >= st[0] && i <= st[1]) { s.classList.add("hl"); s.style.setProperty("--hl", `var(--c-${lab.c})`); } });
+  const v = state.mode === "test" ? null : taqOf(l, st);
+  if (typeof v === "number") { const t = $(`.seg[data-i="${v}"]`, card); if (t) t.classList.add("hl2"); }
 }
-function clearHL() { $$(".seg.hl").forEach((s) => s.classList.remove("hl")); }
+function clearHL() { $$(".seg.hl").forEach((s) => s.classList.remove("hl")); $$(".seg.hl2").forEach((s) => s.classList.remove("hl2")); }
 
 /* test-mode chooser */
 function chooserHtml(el) {
@@ -731,6 +747,63 @@ function toggleNode(id) {
   $("#map-collapse").onclick = () => { MAP.open.clear(); GRAMMAR_MAP.forEach((n) => { MAP.open.add(n.id); (n.c || []).forEach((c) => c.c && MAP.open.add(c.id)); }); renderMap(); fitMap(); };
 })();
 
+/* ---------- Practice (mixed question bank) ---------- */
+const PQ = (window.PRACTICE || []).map(([q, opts, a, ex, r], id) => ({ id, q, opts, a, ex, r }));
+const pstate = { group: store.get("pgroup", "all"), deck: [], pos: 0, right: 0, missed: [], answered: false, order: null };
+const pGroups = () => RULE_GROUPS.map(([g]) => g).filter((g) => PQ.some((x) => GROUP_OF[x.r] === g));
+function pNewDeck(items) {
+  const pool = items || PQ.filter((x) => pstate.group === "all" || GROUP_OF[x.r] === pstate.group);
+  pstate.deck = shuffleArr(pool.slice()); pstate.pos = 0; pstate.right = 0; pstate.missed = []; pstate.answered = false; pstate.order = null;
+}
+function shuffleArr(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function renderPractice() {
+  $("#p-groups").innerHTML = [`<button class="chip" data-pg="all" aria-pressed="${pstate.group === "all"}">Everything</button>`]
+    .concat(pGroups().map((g) => `<button class="chip" data-pg="${esc(g)}" aria-pressed="${pstate.group === g}">${esc(g)}</button>`)).join("");
+  if (!pstate.deck.length) pNewDeck();
+  const body = $("#practice-body"), n = pstate.deck.length;
+  if (pstate.pos >= n) {
+    const m = pstate.missed.length;
+    body.innerHTML = `<div class="quiz done"><div class="q-hint">Round complete</div><div class="big-score">${pstate.right} / ${n}</div>
+      <div class="next-row" style="justify-content:center">${m ? `<button class="btn" data-pact="missed">Redo the ${m} I missed</button>` : ""}<button class="btn ${m ? "ghost" : ""}" data-pact="new">New round</button></div></div>`;
+    return;
+  }
+  const x = pstate.deck[pstate.pos];
+  if (!pstate.order) pstate.order = shuffleArr(x.opts.map((_, i) => i));
+  body.innerHTML = `<div class="quiz pq">
+    <div class="quiz-top"><span>${pstate.right} correct</span><span>Question ${pstate.pos + 1} of ${n}</span></div>
+    <div class="progress"><i style="width:${(pstate.pos / n) * 100}%"></i></div>
+    <p class="pq-q">${pqText(x.q)}</p>
+    <div class="opts pq-opts">${pstate.order.map((oi, k) => `<button class="opt" data-po="${oi}"><kbd>${k + 1}</kbd><span>${optHtml(x.opts[oi])}</span></button>`).join("")}</div>
+    <div id="p-after"></div></div>`;
+}
+// Arabic runs inside an English question get the Arabic font
+function pqText(q) { return esc(q).replace(/([\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF][\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\s\u064B-\u0652…]*[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF])/g, '<span class="ar-in">$1</span>'); }
+function pAnswer(oi) {
+  if (pstate.answered) return;
+  const x = pstate.deck[pstate.pos]; pstate.answered = true;
+  const ok = oi === x.a; if (ok) pstate.right++; else pstate.missed.push(x);
+  $$("#practice-body .opt").forEach((b) => { const j = +b.dataset.po; b.disabled = true; if (j === x.a) b.classList.add("right"); else if (j === oi) b.classList.add("wrong"); });
+  $(".pq .quiz-top span").textContent = `${pstate.right} correct`;
+  const r = RULE[x.r];
+  $("#p-after").innerHTML = `<p class="pq-fb"><b>${ok ? "Right." : "Not quite."}</b> ${pqText(x.ex)}</p>${r ? `<a class="tl" href="#rule-${x.r}">Rule: ${esc(r.t)} →</a>` : ""}
+    <div class="next-row"><button class="btn" id="p-next">Next ↵</button></div>`;
+  $("#p-next").focus();
+}
+function pNext() { pstate.pos++; pstate.answered = false; pstate.order = null; renderPractice(); }
+$("#view-practice").addEventListener("click", (e) => {
+  const g = e.target.closest("[data-pg]");
+  if (g) { pstate.group = g.dataset.pg; store.set("pgroup", pstate.group); pNewDeck(); renderPractice(); return; }
+  const o = e.target.closest("[data-po]"); if (o) { pAnswer(+o.dataset.po); return; }
+  if (e.target.closest("#p-next")) { pNext(); return; }
+  const a = e.target.closest("[data-pact]");
+  if (a) { if (a.dataset.pact === "missed") pNewDeck(pstate.missed.slice()); else pNewDeck(); renderPractice(); }
+});
+document.addEventListener("keydown", (e) => {
+  if ($("#view-practice").hidden || e.target.matches("input, select, textarea")) return;
+  if (/^[1-4]$/.test(e.key) && !pstate.answered) { const b = $$("#practice-body .opt")[+e.key - 1]; if (b) pAnswer(+b.dataset.po); }
+  else if (e.key === "Enter" && pstate.answered) { e.preventDefault(); pNext(); }
+});
+
 /* ---------- Router ---------- */
 const scrollMem = {};
 let current = null;
@@ -749,6 +822,7 @@ function route() {
   if (h === "map") { show("map"); if (!mapRendered) { renderMap(); fitMap(); mapRendered = true; } window.scrollTo(0, 0); return; }
   if (h === "vocab") { show("vocab"); if (!vocabRendered) { renderVocab(); vocabRendered = true; } window.scrollTo(0, scrollMem.vocab || 0); return; }
   if (h === "verbs") { show("verbs"); renderConj(); window.scrollTo(0, 0); return; }
+  if (h === "practice") { show("practice"); renderPractice(); window.scrollTo(0, 0); return; }
   if (h === "rules" || h.startsWith("rule-")) {
     show("rules");
     const id = h.startsWith("rule-") ? h.slice(5) : curRule;

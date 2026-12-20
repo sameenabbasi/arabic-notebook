@@ -90,6 +90,7 @@ select, input[type="search"] { font: inherit; font-size: 14px; color: var(--ink)
 .arw { color: var(--ink); white-space: nowrap; }
 .seg { cursor: default; border-radius: 4px; transition: background-color .12s; }
 .seg.hl { background: color-mix(in srgb, var(--hl, var(--accent)) 18%, transparent); }
+.seg.hl2 { outline: 2px dashed var(--ink-2); outline-offset: 2px; border-radius: 4px; }
 .w.imp .arw { font-size: .62em; color: var(--muted); border: 1.5px dashed color-mix(in srgb, var(--muted) 70%, transparent); border-radius: 999px; padding: 0 .5em; line-height: 1.6; margin-top: .55em; }
 .hs { border-radius: 3px; cursor: pointer; transition: background-color .12s; }
 .hs:hover, .hs.on, .hs:focus-visible { background: var(--hs); }
@@ -172,7 +173,7 @@ select, input[type="search"] { font: inherit; font-size: 14px; color: var(--ink)
 .ex { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; padding: 6px 12px; margin: 6px 0; background: var(--sunk); border-radius: 8px; }
 .ex .ar { font: 700 22px/1.6 var(--f-ar); color: var(--ink); direction: rtl; }
 .ex-en { font-size: 13.5px; }
-.ar-in { font-family: var(--f-ar); font-size: 1.25em; color: var(--ink); }
+.ar-in { font-family: var(--f-ar); font-size: 1.25em; color: var(--ink); unicode-bidi: isolate; }
 .tbl-wrap { overflow-x: auto; margin: 8px 0; }
 table { border-collapse: collapse; font-size: 13.5px; min-width: 100%; }
 th, td { border-bottom: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: middle; }
@@ -256,6 +257,12 @@ td .ar-in { font-size: 19px; }
 .progress i { display: block; height: 100%; background: var(--accent); }
 .big-score { font: 600 52px/1.1 var(--f-display); text-align: center; margin: 8px 0; }
 .quiz.done { text-align: center; }
+.pq-q { font-size: 18px; line-height: 1.7; margin: 18px 0; font-weight: 500; }
+.pq-q .ar-in, .pq-fb .ar-in, .pq-opts .ar-in { font-size: 1.3em; unicode-bidi: isolate; direction: rtl; }
+.pq-opts .opt { text-align: start; }
+.pq-fb { margin: 16px 0 6px; line-height: 1.7; }
+details.try { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--surface); }
+details.try summary { cursor: pointer; font-weight: 600; }
 .detail dd.irr { color: var(--warn); }
 .vtags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .vtags span { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--sunk); color: var(--ink-2); }
@@ -344,7 +351,7 @@ td .ar-in { font-size: 19px; }
 @media (max-width: 760px) {
   :root { --ar-size: 27px; }
   .tabs { margin-left: 0; width: 100%; justify-content: space-between; }
-  .tabs a { flex: 1; text-align: center; }
+  .tabs a { flex: 1; text-align: center; padding: 6px 4px; font-size: 13px; }
   .rules-layout { grid-template-columns: minmax(0, 1fr); }
   .toc { display: none; }
   .toc-select { display: block; width: 100%; margin-bottom: 12px; }
@@ -361,6 +368,7 @@ td .ar-in { font-size: 19px; }
       <a href="#qisas" data-tab="qisas">Qisas</a>
       <a href="#vocab" data-tab="vocab">Vocab</a>
       <a href="#rules" data-tab="rules">Rules</a>
+      <a href="#practice" data-tab="practice">Practice</a>
       <a href="#verbs" data-tab="verbs">Verbs</a>
       <a href="#map" data-tab="map">Map</a>
     </nav>
@@ -431,6 +439,14 @@ td .ar-in { font-size: 19px; }
     </div>
   </section>
 
+  <section id="view-practice" data-view="practice" hidden>
+    <div class="eyebrow">Practice</div>
+    <h1>Mixed grammar questions</h1>
+    <p class="lede">Questions from every topic, shuffled, and none of them are the ones on the rule pages. You don't get told the topic first, so it's closer to a real test. After each answer there's a link to the rule.</p>
+    <div class="controls"><div class="chips" id="p-groups"></div></div>
+    <div id="practice-body"></div>
+  </section>
+
   <section id="view-verbs" data-view="verbs" hidden>
     <div class="eyebrow">Conjugations</div>
     <h1>Verb tables</h1>
@@ -451,8 +467,12 @@ td .ar-in { font-size: 19px; }
 <script src="data-vocab-ten.js"></script>
 <script src="data-verbinfo.js"></script>
 <script src="data-vocab-qisas2.js"></script>
+<script src="data-vocab-qisas3.js"></script>
 <script src="data-map.js"></script>
 <script src="data-rules.js"></script>
 <script src="data-rules-learn.js"></script>
 <script src="data-qisas-3.js"></script>
+<script src="data-qisas-4.js"></script>
+<script src="data-rules-2.js"></script>
+<script src="data-practice.js"></script>
 <script src="app.js"></script>

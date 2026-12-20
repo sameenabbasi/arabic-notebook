@@ -61,7 +61,7 @@
 رَشَدَ,to be rightly guided,verb,,,يَرْشُدُ,رُشْدٌ,ن,ر ش د,intransitive,,Qisas 1.2,,
 دَفَعَ,to push,verb,,,يَدْفَعُ,دَفْعٌ,ف,د ف ع,transitive,,Qisas 1.2,,
 سَأَلَ,to ask,verb,,,يَسْأَلُ,سُؤَالٌ,ف,س أ ل,two objects,hamza,Qisas 1.2,,Can take two objects.
-رَأَى,to see,verb,,,يَرَى,رُؤْيَةٌ,ف,ر أ ي,transitive,raa,Qisas 1.2,,
+رَأَى,to see,verb,,,يَرَى,رُؤْيَةٌ,ف,ر أ ي,transitive,defective,Qisas 1.2,,
 عَرَفَ,"to know, recognise",verb,,,يَعْرِفُ,مَعْرِفَةٌ,ض,ع ر ف,transitive,,Qisas 1.2,,
 سَمِعَ,to hear,verb,,,يَسْمَعُ,سَمْعٌ,س,س م ع,transitive,,Qisas 1.2,,
 جَلَسَ,to sit,verb,,,يَجْلِسُ,جُلُوسٌ,ض,ج ل س,intransitive; with عَلَى,,Qisas 1.2,,
@@ -121,6 +121,27 @@
 أَلْقَى,to throw,verb,,,يُلْقِي,إِلْقَاءٌ,IV,ل ق ي,transitive,defective,Qisas 1.6,,
 تَحَيَّرَ,to be bewildered,verb,,,يَتَحَيَّرُ,تَحَيُّرٌ,V,ح ي ر,intransitive,,Qisas 1.6,,
 هٰكَذَا,"like this, thus",particle,,,,,,,,,Qisas 1.6,,هَا + كَـ + ذَا.
+رَبٌّ,lord,noun,أَرْبَابٌ,,,,,ر ب ب,,,Qisas 1.7,,
+كَوْكَبٌ,"star, planet",noun,كَوَاكِبُ,,,,,ك و ك ب,,,Qisas 1.7,,A 4-letter root.
+لَيْلَةٌ,night (one night),noun,لَيَالٍ,,,,,ل ي ل,,,Qisas 1.7,,ذَاتَ لَيْلَةٍ = one night.
+لَيْلٌ,night (night-time),noun,,,,,,ل ي ل,,,Qisas 1.7,,
+قَمَرٌ,moon,noun,أَقْمَارٌ,,,,,ق م ر,,,Qisas 1.7,,
+شَمْسٌ,sun,noun,شُمُوسٌ,,,,,ش م س,,,Qisas 1.7,,"Feminine, even without ة."
+صُبْحٌ,"morning, dawn",noun,,,,,,ص ب ح,,,Qisas 1.7,,
+غَيْمٌ,clouds,noun,غُيُومٌ,,,,,غ ي م,,,Qisas 1.7,,
+حَيٌّ,"living, alive",adj,أَحْيَاءٌ,,,,,ح ي ي,,,Qisas 1.7,,
+بَاقٍ,"everlasting, remaining",adj,,,,,,ب ق ي,,,Qisas 1.7,,"Ism manqūṣ: بَاقٍ (no ي) with tanwīn, الْبَاقِي with ال."
+قَوِيٌّ,strong,adj,أَقْوِيَاءُ,,,,,ق و ي,,,Qisas 1.7,,
+ضَعِيفٌ,weak,adj,ضُعَفَاءُ,,,,,ض ع ف,,,Qisas 1.7,,
+رَأَى,to see,verb,,,يَرَى,رُؤْيَةٌ,ف,ر ء ي,transitive,defective,Qisas 1.7,,Very irregular: the hamza drops in the present.
+غَابَ,"to set, disappear, be absent",verb,,,يَغِيبُ,غِيَابٌ,ض,غ ي ب,intransitive,hollow,Qisas 1.7,,
+طَلَعَ,to rise (sun),verb,,,يَطْلُعُ,طُلُوعٌ,ن,ط ل ع,intransitive,,Qisas 1.7,,
+مَاتَ,to die,verb,,,يَمُوتُ,مَوْتٌ,ن,م و ت,intransitive,hollow,Qisas 1.7,,
+غَلَبَ,"to overpower, defeat",verb,,,يَغْلِبُ,غَلَبَةٌ,ض,غ ل ب,transitive,,Qisas 1.7,,
+نَصَرَ,"to help, support",verb,,,يَنْصُرُ,نَصْرٌ,ن,ن ص ر,transitive,,Qisas 1.7,,
+لَمَّا,when (in the past),particle,,,,,,,,,Qisas 1.7,,"Links two past events: when X happened, Y happened."
+لَيْسَ,is not,particle,,,,,,,,,Qisas 1.7,,A sister of kāna (a past-form verb with present meaning).
+لَا!,no!,particle,,,,,,,,,Qisas 1.7,,Answer particle.
 أَبٌ,father,noun,آبَاءٌ,,,,,,,,Ten Lessons,1,
 أُمٌّ,mother,noun,أُمَّهَاتٌ,,,,,,,,Ten Lessons,1,
 اِبْنٌ,son,noun,أَبْنَاءٌ,,,,,,,,Ten Lessons,1,
